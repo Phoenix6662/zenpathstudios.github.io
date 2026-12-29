@@ -498,6 +498,24 @@ ul {
   max-width: 46rem;
 }
 
+.apps-intro {
+  padding: 2.5rem 0 0;
+}
+
+.apps-intro h1 {
+  font-size: 2.5rem;
+  letter-spacing: 0;
+  margin-bottom: 0.75rem;
+}
+
+.apps-intro p {
+  max-width: 42rem;
+}
+
+.apps-directory {
+  padding-top: 2rem;
+}
+
 .section-heading--split {
   max-width: none;
 }
@@ -704,6 +722,10 @@ ul {
   object-fit: cover;
 }
 
+.media-frame--contain img {
+  object-fit: contain;
+}
+
 .media-frame--icon {
   width: 3.25rem;
   height: 3.25rem;
@@ -838,6 +860,15 @@ ul {
   object-fit: contain;
 }
 
+.app-hero-image--banner {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1024 / 500;
+  border-radius: 8px;
+  border: 0;
+  box-shadow: none;
+}
+
 .app-logo--wide {
   width: min(82%, 15rem);
 }
@@ -845,6 +876,42 @@ ul {
 .app-layout {
   display: grid;
   gap: 1.2rem;
+}
+
+.about-story {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.about-copy,
+.about-contact {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.about-copy h2,
+.about-contact h2 {
+  font-size: 2rem;
+}
+
+.about-contact {
+  max-width: 46rem;
+}
+
+.about-contact .button {
+  justify-self: start;
+}
+
+.account-note p a {
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.hero__actions a.hero__note {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .contact-layout {
@@ -966,6 +1033,144 @@ ul {
   border-radius: var(--radius-md);
   border: 1px solid rgba(255, 255, 255, 0.45);
   box-shadow: var(--shadow-card);
+}
+
+.promo-gallery {
+  row-gap: 2rem;
+}
+
+.screenshot-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem 2rem;
+  align-items: stretch;
+}
+
+.screenshot-gallery__item {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 0.85rem;
+  flex: 0 1 20rem;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.screenshot-gallery__frame {
+  display: block;
+  align-self: start;
+  padding: 0;
+  border: 1px solid #c9d9dc;
+  border-radius: 8px;
+  background: #f6f5ff;
+  box-shadow: 0 4px 12px rgba(34, 48, 41, 0.06);
+  cursor: zoom-in;
+}
+
+.screenshot-gallery__frame:hover {
+  border-color: #66878d;
+}
+
+.screenshot-gallery__frame:focus-visible {
+  outline: 3px solid #426e5b;
+  outline-offset: 4px;
+}
+
+.screenshot-gallery__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 7px;
+}
+
+.screenshot-gallery__item figcaption {
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.promo-gallery__item {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.promo-gallery__item a {
+  display: block;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+.promo-gallery__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 8px;
+}
+
+.promo-gallery__item figcaption {
+  font-weight: 700;
+  text-align: center;
+}
+
+body.has-image-preview {
+  overflow: hidden;
+}
+
+.image-preview {
+  width: min(48rem, calc(100% - 2rem));
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #f8fdfe;
+  color: var(--ink);
+}
+
+.image-preview::backdrop {
+  background: rgba(15, 25, 28, 0.8);
+}
+
+.image-preview__bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.75rem;
+  background: #f8fdfe;
+  font-weight: 700;
+}
+
+.image-preview__close {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.image-preview__close:hover {
+  background: #dbeae5;
+}
+
+.image-preview > img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .gallery-card--image {
@@ -1129,6 +1334,11 @@ ul {
 }
 
 @media (min-width: 900px) {
+  .about-story {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+
   .nav__toggle {
     display: none;
   }

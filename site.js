@@ -148,7 +148,51 @@ function setupAutoReel() {
   });
 }
 
+function setupImagePreviews() {
+  const links = document.querySelectorAll("[data-image-preview]");
+  if (!links.length || typeof HTMLDialogElement === "undefined") return;
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "image-preview";
+  dialog.setAttribute("aria-labelledby", "image-preview-title");
+  dialog.innerHTML = `
+    <div class="image-preview__bar">
+      <span id="image-preview-title"></span>
+      <button class="image-preview__close" type="button" aria-label="Close image preview" title="Close image preview" autofocus>&times;</button>
+    </div>
+    <img alt="">
+  `;
+  body.append(dialog);
+  const preview = dialog.querySelector("img");
+  const title = dialog.querySelector("#image-preview-title");
+
+  links.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview.src = link.href;
+      preview.alt = link.querySelector("img").alt;
+      title.textContent = link.closest("figure").querySelector("figcaption").textContent;
+      dialog.showModal();
+      dialog.scrollTop = 0;
+      body.classList.add("has-image-preview");
+    });
+  });
+
+  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => body.classList.remove("has-image-preview"));
+  dialog.addEventListener("click", (event) => {
+    const rect = dialog.getBoundingClientRect();
+    if (event.target === dialog &&
+        (event.clientX < rect.left || event.clientX > rect.right ||
+         event.clientY < rect.top || event.clientY > rect.bottom)) {
+      dialog.close();
+    }
+  });
+}
+
 createHeader();
 createFooter();
 setupNavigation();
 setupAutoReel();
+setupImagePreviews();
