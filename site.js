@@ -5,22 +5,14 @@ const activePage = body.dataset.page || "";
 const navLinks = [
   { label: "Home", href: `${base}/index.html`, page: "home" },
   { label: "Apps", href: `${base}/apps.html`, page: "apps" },
-  { label: "Books", href: `${base}/books.html`, page: "books" },
-  { label: "Videos", href: `${base}/videos.html`, page: "videos" },
-  { label: "Freebies", href: `${base}/freebies.html`, page: "freebies" },
-  { label: "About", href: `${base}/about.html`, page: "about" },
-  { label: "Manage Account", href: `${base}/account.html`, page: "account" }
+  { label: "About", href: `${base}/about.html`, page: "about" }
 ];
 
 const footerLinks = [
   { label: "Privacy Policy", href: `${base}/privacy.html` },
   { label: "Contact", href: `${base}/contact.html` },
   { label: "About", href: `${base}/about.html` },
-  { label: "Manage Account", href: `${base}/account.html` },
-  { label: "Apps", href: `${base}/apps.html` },
-  { label: "Books", href: `${base}/books.html` },
-  { label: "Videos", href: `${base}/videos.html` },
-  { label: "Freebies", href: `${base}/freebies.html` }
+  { label: "Apps", href: `${base}/apps.html` }
 ];
 
 function createHeader() {
@@ -128,10 +120,11 @@ function setupAutoReel() {
     if (!distance) return;
 
     const maxScroll = reel.scrollWidth - reel.clientWidth;
+    if (maxScroll <= 0) return;
     const next = reel.scrollLeft + distance;
 
     reel.scrollTo({
-      left: next >= maxScroll ? 0 : next,
+      left: reel.scrollLeft >= maxScroll - 1 ? 0 : Math.min(next, maxScroll),
       behavior: "smooth"
     });
   };
