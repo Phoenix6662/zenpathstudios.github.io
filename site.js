@@ -85,16 +85,31 @@ function setupNavigation() {
 
   if (!button || !nav) return;
 
+  const closeNavigation = () => {
+    nav.classList.remove("is-open");
+    button.setAttribute("aria-expanded", "false");
+  };
+
   button.addEventListener("click", () => {
     const isOpen = nav.classList.toggle("is-open");
     button.setAttribute("aria-expanded", String(isOpen));
   });
 
   nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      button.setAttribute("aria-expanded", "false");
-    });
+    link.addEventListener("click", closeNavigation);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && nav.classList.contains("is-open")) {
+      closeNavigation();
+      button.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!nav.contains(event.target) && !button.contains(event.target)) closeNavigation();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!nav.contains(event.target) && !button.contains(event.target)) closeNavigation();
   });
 }
 
@@ -159,12 +174,44 @@ function setupImagePreviews() {
     <div class="image-preview__bar">
       <span id="image-preview-title"></span>
       <button class="image-preview__close" type="button" aria-label="Close image preview" title="Close image preview" autofocus>&times;</button>
+      <div class="image-preview__zoom" role="group" aria-label="Image zoom">
+        <button type="button" data-zoom-out aria-label="Zoom out" title="Zoom out">&minus;</button>
+        <button type="button" data-zoom-reset aria-label="Reset zoom to fit image" title="Reset zoom to fit image">100%</button>
+        <button type="button" data-zoom-in aria-label="Zoom in" title="Zoom in">+</button>
+      </div>
     </div>
-    <img alt="">
+    <div class="image-preview__viewport" tabindex="0" role="region" aria-label="Screenshot">
+      <img alt="">
+    </div>
   `;
   body.append(dialog);
   const preview = dialog.querySelector("img");
   const title = dialog.querySelector("#image-preview-title");
+  const viewport = dialog.querySelector(".image-preview__viewport");
+  const zoomOut = dialog.querySelector("[data-zoom-out]");
+  const zoomIn = dialog.querySelector("[data-zoom-in]");
+  const zoomReset = dialog.querySelector("[data-zoom-reset]");
+  let zoom = 1;
+
+  const setZoom = (nextZoom) => {
+    const next = Math.min(3, Math.max(1, nextZoom));
+    const ratio = next / zoom;
+    const centerX = (viewport.scrollLeft + viewport.clientWidth / 2) * ratio;
+    const centerY = (viewport.scrollTop + viewport.clientHeight / 2) * ratio;
+    zoom = next;
+    preview.style.width = `${viewport.clientWidth * zoom}px`;
+    zoomReset.textContent = `${Math.round(zoom * 100)}%`;
+    zoomOut.disabled = zoom === 1;
+    zoomIn.disabled = zoom === 3;
+    viewport.scrollLeft = zoom === 1 ? 0 : centerX - viewport.clientWidth / 2;
+    viewport.scrollTop = zoom === 1 ? 0 : centerY - viewport.clientHeight / 2;
+  };
+  zoomOut.addEventListener("click", () => setZoom(zoom - 0.5));
+  zoomIn.addEventListener("click", () => setZoom(zoom + 0.5));
+  zoomReset.addEventListener("click", () => setZoom(1));
+  window.addEventListener("resize", () => {
+    if (dialog.open) setZoom(zoom);
+  });
 
   links.forEach((link) => {
     link.addEventListener("click", (event) => {
@@ -174,12 +221,12 @@ function setupImagePreviews() {
       preview.alt = link.querySelector("img").alt;
       title.textContent = link.closest("figure").querySelector("figcaption").textContent;
       dialog.showModal();
-      dialog.scrollTop = 0;
+      setZoom(1);
       body.classList.add("has-image-preview");
     });
   });
 
-  dialog.querySelector("button").addEventListener("click", () => dialog.close());
+  dialog.querySelector(".image-preview__close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => body.classList.remove("has-image-preview"));
   dialog.addEventListener("click", (event) => {
     const rect = dialog.getBoundingClientRect();
